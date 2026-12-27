@@ -444,6 +444,36 @@ export function ReportView({ project, calc, onBack }: ReportViewProps) {
 
           <div className="report-callout">{DISCLAIMER}</div>
 
+          <section className="report-cta" aria-label="Dorje Design Lab consultation">
+            <div className="report-cta-eyebrow">DORJE DESIGN LAB · CONSULTANCY</div>
+            <h3>Planning a hospitality project in the Himalayas?</h3>
+            <p>
+              Let&apos;s explore how your investment, site potential and architectural aspirations
+              can come together.
+            </p>
+            <p className="report-cta-signature">
+              Dorje Design Lab – Hospitality Development Consultancy.
+            </p>
+            <div className="report-cta-actions">
+              <a
+                className="button dark report-cta-button"
+                href="https://www.dorjedesignlab.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Visit dorjedesignlab.com ↗
+              </a>
+              <a
+                className="report-cta-url"
+                href="https://www.dorjedesignlab.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://www.dorjedesignlab.com/
+              </a>
+            </div>
+          </section>
+
           <footer className="report-foot">
             DdL | Dorje Design Lab · Hospitality Development &amp; Investment Planning Report ·{' '}
             {today}

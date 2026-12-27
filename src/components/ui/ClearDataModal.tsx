@@ -107,8 +107,8 @@ export function ClearDataModal({ open, currentStep, onClose, onConfirm }: ClearD
         </div>
 
         <div className="modal-warning">
-          Tip: If you might need these figures later, download a backup from Step 07 (Download
-          project JSON) before clearing.
+          Tip: If you want to keep a copy of your current numbers, use Prepare report to save a PDF
+          before clearing.
         </div>
 
         <div className="modal-actions">

@@ -1,9 +1,19 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { STEPS } from './data/constants';
 import { useProject } from './hooks/useProject';
 import { hasSavedDraft } from './lib/storage';
 
 const STEP_STORAGE_KEY = 'ddl-hospitality-step';
+const INTRO_SEEN_KEY = 'ddl-hospitality-intro-seen';
+
+function shouldShowIntroInitially(): boolean {
+  try {
+    if (hasSavedDraft()) return false;
+    return localStorage.getItem(INTRO_SEEN_KEY) !== '1';
+  } catch {
+    return true;
+  }
+}
 
 function getInitialStep(): number {
   try {
@@ -18,6 +28,7 @@ function getInitialStep(): number {
   }
   return 0;
 }
+import { IntroView } from './components/layout/IntroView';
 import { MobileStepDrawer } from './components/layout/MobileStepDrawer';
 import { Sidebar } from './components/layout/Sidebar';
 import { StepFooter } from './components/layout/StepFooter';
@@ -36,10 +47,20 @@ import { SpacesStep } from './steps/SpacesStep';
 export default function App() {
   const planner = useProject();
   const [step, setStep] = useState<number>(getInitialStep);
+  const [showIntro, setShowIntro] = useState<boolean>(shouldShowIntroInitially);
   const [showReport, setShowReport] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [clearModalOpen, setClearModalOpen] = useState(false);
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  const markIntroSeen = useCallback(() => {
+    try {
+      localStorage.setItem(INTRO_SEEN_KEY, '1');
+    } catch {
+      // Ignore storage errors.
+    }
+    setShowIntro(false);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, []);
 
   const handleConfirmClear = useCallback(
     (scope: ClearScope) => {
@@ -50,6 +71,7 @@ export default function App() {
         setStep(0);
         try {
           localStorage.removeItem(STEP_STORAGE_KEY);
+          localStorage.removeItem(INTRO_SEEN_KEY);
         } catch {
           // Ignore storage errors.
         }
@@ -71,14 +93,6 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
-  const handleOpenDraft = useCallback(() => {
-    if (hasSavedDraft()) {
-      planner.openSavedDraft();
-    } else {
-      fileInputRef.current?.click();
-    }
-  }, [planner]);
-
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape' && drawerOpen) {
@@ -90,6 +104,22 @@ export default function App() {
   }, [drawerOpen]);
 
   const activeStep = STEPS[step];
+
+  if (showIntro) {
+    return (
+      <>
+        <IntroView
+          hasExistingDraft={hasSavedDraft()}
+          onBegin={markIntroSeen}
+          onLoadSample={() => {
+            planner.loadSample();
+            markIntroSeen();
+          }}
+        />
+        <Toast message={planner.toastMessage} />
+      </>
+    );
+  }
 
   if (showReport) {
     return (
@@ -111,9 +141,10 @@ export default function App() {
     <div className="app-root">
       <Topbar
         saveState={planner.saveState}
-        onGoHome={() => goToStep(0)}
-        onSave={planner.saveDraft}
-        onOpen={handleOpenDraft}
+        onGoHome={() => {
+          setShowIntro(true);
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        }}
         onLoadSample={planner.loadSample}
         onClearData={() => setClearModalOpen(true)}
         onPrepareReport={() => {
@@ -233,8 +264,6 @@ export default function App() {
         currentStep={step}
         onClose={() => setDrawerOpen(false)}
         onSelectStep={goToStep}
-        onSave={planner.saveDraft}
-        onOpen={handleOpenDraft}
         onLoadSample={planner.loadSample}
         onResetBlank={() => setClearModalOpen(true)}
       />
@@ -244,20 +273,6 @@ export default function App() {
         currentStep={step}
         onClose={() => setClearModalOpen(false)}
         onConfirm={handleConfirmClear}
-      />
-
-      <input
-        ref={fileInputRef}
-        type="file"
-        accept="application/json,.json"
-        hidden
-        onChange={(event) => {
-          const file = event.target.files?.[0];
-          if (file) {
-            void planner.importProjectFile(file);
-          }
-          event.target.value = '';
-        }}
       />
 
       <Toast message={planner.toastMessage} />

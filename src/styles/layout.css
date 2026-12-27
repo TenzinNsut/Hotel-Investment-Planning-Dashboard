@@ -193,6 +193,17 @@
   margin: 10px 0 0;
 }
 
+.side-contact-btn {
+  margin-top: 14px;
+  width: 100%;
+  text-decoration: none;
+}
+
+.drawer-contact-btn {
+  margin-top: 4px;
+  text-decoration: none;
+}
+
 /* Mobile drawer */
 .drawer-backdrop {
   position: fixed;

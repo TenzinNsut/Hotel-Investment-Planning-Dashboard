@@ -9,6 +9,7 @@ import '@fontsource/manrope/700.css';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/layout.css';
+import './styles/intro.css';
 import './styles/components.css';
 import './styles/report.css';
 import './styles/responsive.css';

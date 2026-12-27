@@ -1,5 +1,4 @@
 import { CHART_PALETTE, DISCLAIMER, SCENARIO_KEYS } from '../data/constants';
-import { exportProjectCsv, exportProjectJson } from '../lib/export';
 import { formatCompact, formatMoney, formatNumber } from '../lib/format';
 import type { CalculatedProject, Project } from '../types/project';
 import { BarChart } from '../components/charts/BarChart';
@@ -44,22 +43,6 @@ export function DashboardStep({ project, calc, onUpdateObservations }: Dashboard
         EBITDA divided by total project cost; it is a screening yield, not a full investment-return
         calculation. No IRR or NPV is presented.
       </Notice>
-
-      <div className="toolbar">
-        <span className="eyebrow">PROJECT RECORD</span>
-        <div className="toolbar-actions">
-          <button
-            type="button"
-            className="button quiet"
-            onClick={() => exportProjectCsv(project, calc)}
-          >
-            Export detailed CSV
-          </button>
-          <button type="button" className="button quiet" onClick={() => exportProjectJson(project)}>
-            Download project JSON
-          </button>
-        </div>
-      </div>
 
       <div className="kpi-grid">
         {kpis.map(([label, value]) => (

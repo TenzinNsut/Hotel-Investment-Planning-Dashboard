@@ -29,6 +29,12 @@ describe('ReportView rendering', () => {
     expect(html).not.toContain('undefined');
     expect(html).toContain('Back to planner');
     expect(html).toContain('Print / Save PDF');
+    expect(html).toContain('Planning a hospitality project in the Himalayas?');
+    expect(html).toContain(
+      'explore how your investment, site potential and architectural aspirations can come together.'
+    );
+    expect(html).toContain('Dorje Design Lab – Hospitality Development Consultancy.');
+    expect(html).toContain('href="https://www.dorjedesignlab.com/"');
   });
 
   it('renders sample report in area + overall 40% mode cleanly', () => {

@@ -3,8 +3,6 @@ import type { SaveState } from '../../types/project';
 interface TopbarProps {
   saveState: SaveState;
   onGoHome: () => void;
-  onSave: () => void;
-  onOpen: () => void;
   onLoadSample: () => void;
   onClearData: () => void;
   onPrepareReport: () => void;
@@ -22,8 +20,6 @@ const SAVE_LABELS: Record<SaveState, string> = {
 export function Topbar({
   saveState,
   onGoHome,
-  onSave,
-  onOpen,
   onLoadSample,
   onClearData,
   onPrepareReport,
@@ -69,12 +65,6 @@ export function Topbar({
         </button>
         <button type="button" className="button quiet danger-quiet hide-mobile" onClick={onClearData}>
           Clear data
-        </button>
-        <button type="button" className="button quiet hide-mobile" onClick={onSave}>
-          Save draft
-        </button>
-        <button type="button" className="button quiet hide-mobile" onClick={onOpen}>
-          Open draft
         </button>
         <button type="button" className="button dark" onClick={onPrepareReport}>
           Prepare report ↗

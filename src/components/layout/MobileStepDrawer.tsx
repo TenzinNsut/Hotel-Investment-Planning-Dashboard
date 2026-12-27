@@ -5,8 +5,6 @@ interface MobileStepDrawerProps {
   currentStep: number;
   onClose: () => void;
   onSelectStep: (stepIndex: number) => void;
-  onSave: () => void;
-  onOpen: () => void;
   onLoadSample: () => void;
   onResetBlank: () => void;
 }
@@ -16,8 +14,6 @@ export function MobileStepDrawer({
   currentStep,
   onClose,
   onSelectStep,
-  onSave,
-  onOpen,
   onLoadSample,
   onResetBlank,
 }: MobileStepDrawerProps) {
@@ -66,26 +62,6 @@ export function MobileStepDrawer({
         <div className="drawer-actions">
           <button
             type="button"
-            className="button"
-            onClick={() => {
-              onSave();
-              onClose();
-            }}
-          >
-            Save draft
-          </button>
-          <button
-            type="button"
-            className="button"
-            onClick={() => {
-              onOpen();
-              onClose();
-            }}
-          >
-            Open draft
-          </button>
-          <button
-            type="button"
             className="button quiet"
             onClick={() => {
               onLoadSample();
@@ -104,6 +80,14 @@ export function MobileStepDrawer({
           >
             Clear data
           </button>
+          <a
+            className="button dark drawer-contact-btn"
+            href="https://www.dorjedesignlab.com/contact"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Contact Us ↗
+          </a>
         </div>
       </aside>
     </div>

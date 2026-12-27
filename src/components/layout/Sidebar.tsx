@@ -37,6 +37,14 @@ export function Sidebar({ currentStep, onSelectStep }: SidebarProps) {
       <div className="side-note">
         <span className="eyebrow">EARLY STAGE · INDICATIVE</span>
         <p>Explore the relationship between place, programme and investment.</p>
+        <a
+          className="button dark side-contact-btn"
+          href="https://www.dorjedesignlab.com/contact"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Contact Us ↗
+        </a>
       </div>
     </aside>
   );
