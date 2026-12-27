@@ -17,8 +17,7 @@ const STEP_CLEAR_DESCRIPTIONS: Record<number, string> = {
   3: 'Resets custom allocation share overrides back to the calculated cost plan.',
   4: 'Resets operational rooms, ADR, occupancy, ancillary % and operating expense amounts.',
   5: 'Resets Conservative, Expected and Optimistic scenario rates, occupancy and multipliers.',
-  6: 'Removes all development phases from the staging plan.',
-  7: 'Clears planner observations/notes. Summary KPIs and charts reflect data from earlier steps.',
+  6: 'Clears planner observations/notes. Summary KPIs and charts reflect data from earlier steps.',
 };
 
 export function ClearDataModal({ open, currentStep, onClose, onConfirm }: ClearDataModalProps) {
@@ -98,7 +97,7 @@ export function ClearDataModal({ open, currentStep, onClose, onConfirm }: ClearD
             />
             <div>
               <strong>Clear everything</strong>
-              <span className="clear-option-meta">All 8 steps + saved browser draft</span>
+              <span className="clear-option-meta">All 7 steps + saved browser draft</span>
               <small>
                 Resets the entire planner to a blank project and removes the saved draft from this
                 browser.
@@ -108,7 +107,7 @@ export function ClearDataModal({ open, currentStep, onClose, onConfirm }: ClearD
         </div>
 
         <div className="modal-warning">
-          Tip: If you might need these figures later, download a backup from Step 08 (Download
+          Tip: If you might need these figures later, download a backup from Step 07 (Download
           project JSON) before clearing.
         </div>
 

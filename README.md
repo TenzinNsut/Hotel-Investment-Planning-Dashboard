@@ -49,7 +49,7 @@ Open the local URL printed by Vite (defaults to `http://localhost:5173`).
     │   ├── ui/                 # Field, CurrencyInput, Panel, SummaryStrip, Notice, ToggleGroup, Toast
     │   ├── charts/             # Interactive responsive SVG DonutChart & BarChart
     │   └── report/             # In-app printable A4 ReportView
-    ├── steps/                  # 8 planning step components
+    ├── steps/                  # 7 planning step components
     └── styles/                 # Modular CSS (tokens, base, layout, components, report, responsive)
 ```
 

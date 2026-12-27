@@ -12,7 +12,6 @@ import type {
   ChecklistItem,
   CostItem,
   ExpenseItem,
-  PhaseItem,
   Project,
   QualityBand,
   SaveState,
@@ -397,50 +396,6 @@ export function useProject() {
     [mutate]
   );
 
-  const updatePhase = useCallback(
-    (index: number, patch: Partial<PhaseItem>) => {
-      mutate((prev) => {
-        const nextPhases = prev.phases.map((phase, i) =>
-          i === index ? { ...phase, ...patch } : { ...phase }
-        );
-        if (patch.allocation !== undefined && nextPhases.length > 1) {
-          const targetAlloc = nonNegative(patch.allocation);
-          nextPhases[index].allocation = targetAlloc;
-          const others = nextPhases.map((_, i) => i).filter((i) => i !== index);
-          const remaining = Math.max(0, 100 - targetAlloc);
-          const otherSum = others.reduce((sum, i) => sum + nonNegative(nextPhases[i].allocation), 0);
-          others.forEach((i) => {
-            nextPhases[i].allocation = otherSum
-              ? (remaining * nonNegative(nextPhases[i].allocation)) / otherSum
-              : remaining / others.length;
-          });
-        }
-        return { ...prev, phases: nextPhases };
-      });
-    },
-    [mutate]
-  );
-
-  const addPhase = useCallback(() => {
-    mutate((prev) => ({
-      ...prev,
-      phases: [
-        ...prev.phases,
-        { id: createId('phase'), name: 'New phase', description: '', allocation: 0, date: '', rooms: 0 },
-      ],
-    }));
-  }, [mutate]);
-
-  const deletePhase = useCallback(
-    (index: number) => {
-      mutate((prev) => ({
-        ...prev,
-        phases: prev.phases.filter((_, i) => i !== index),
-      }));
-    },
-    [mutate]
-  );
-
   const updateObservations = useCallback(
     (observations: string) => {
       mutate((prev) => ({ ...prev, observations }));
@@ -581,11 +536,6 @@ export function useProject() {
           case 6:
             return {
               ...prev,
-              phases: [],
-            };
-          case 7:
-            return {
-              ...prev,
               observations: '',
             };
           default:
@@ -623,9 +573,6 @@ export function useProject() {
     addExpenseItem,
     deleteExpenseItem,
     updateScenario,
-    updatePhase,
-    addPhase,
-    deletePhase,
     updateObservations,
     saveDraft,
     openSavedDraft,

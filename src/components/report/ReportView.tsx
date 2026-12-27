@@ -77,19 +77,6 @@ export function ReportView({ project, calc, onBack }: ReportViewProps) {
     .filter((item) => item.checked)
     .map((item) => item.name);
 
-  const totalPhaseAllocation = project.phases.reduce(
-    (sum, phase) => sum + (Number(phase.allocation) || 0),
-    0
-  );
-  const totalPhaseRooms = project.phases.reduce(
-    (sum, phase) => sum + (Number(phase.rooms) || 0),
-    0
-  );
-  const totalPhaseInvestment = project.phases.reduce(
-    (sum, phase) => sum + (calc.cost.total * (Number(phase.allocation) || 0)) / 100,
-    0
-  );
-
   const expectedMultiplier = project.scenarios.expected.expenseMultiplier ?? 1;
   const roomSummary =
     project.spaces.rooms && project.spaces.rooms !== project.revenue.rooms
@@ -434,69 +421,22 @@ export function ReportView({ project, calc, onBack }: ReportViewProps) {
             </div>
           </div>
 
-          <h2>8 · Phased development strategy</h2>
-          {project.phases.length === 0 ? (
-            <p className="report-muted">No development phases defined.</p>
-          ) : (
-            <div className="report-table-wrap">
-              <table className="report-table report-table-stack">
-                <thead>
-                  <tr>
-                    <th>Phase</th>
-                    <th>Target</th>
-                    <th className="num">Allocation</th>
-                    <th className="num">Investment</th>
-                    <th className="num">Rooms live</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {project.phases.map((phase, index) => (
-                    <tr key={phase.id ?? `phase-${index}`}>
-                      <td data-label="Phase">
-                        <strong>{phase.name || `Phase ${index + 1}`}</strong>
-                        {phase.description && (
-                          <small className="report-cell-note">{phase.description}</small>
-                        )}
-                      </td>
-                      <td data-label="Target">{phase.date || '—'}</td>
-                      <td data-label="Allocation" className="num">
-                        {formatNumber(phase.allocation)}%
-                      </td>
-                      <td data-label="Investment" className="num">
-                        {formatMoney((calc.cost.total * phase.allocation) / 100)}
-                      </td>
-                      <td data-label="Rooms live" className="num">
-                        {formatNumber(phase.rooms)} rooms
-                      </td>
-                    </tr>
-                  ))}
-                  <tr className="report-total-row">
-                    <th colSpan={2}>Total phased plan</th>
-                    <th className="num">{formatNumber(totalPhaseAllocation)}%</th>
-                    <th className="num">{formatMoney(totalPhaseInvestment)}</th>
-                    <th className="num">{formatNumber(totalPhaseRooms)} rooms</th>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          )}
-
-          <h2>9 · Site considerations</h2>
+          <h2>8 · Site considerations</h2>
           <p className="report-note">
             {selectedConsiderations.length > 0
               ? selectedConsiderations.join(' · ')
               : 'No site-specific considerations selected.'}
           </p>
 
-          <h2>10 · Recommendations &amp; observations</h2>
+          <h2>9 · Recommendations &amp; observations</h2>
           <p className="report-note">
             Confirm the project brief, site constraints and statutory pathway with the design team
             before fixing the development budget. Validate room rates, occupancy, seasonality and
-            operating costs with local market research. Review phasing against access, utility
+            operating costs with local market research. Review staging against access, utility
             capacity and viable operating scale.
           </p>
 
-          <h2>11 · Assumptions &amp; limitations</h2>
+          <h2>10 · Assumptions &amp; limitations</h2>
           <p className="report-note">
             {project.observations ||
               'Estimates and projections are based on user-entered inputs. Values are indicative and should be independently verified.'}

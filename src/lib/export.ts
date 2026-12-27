@@ -56,13 +56,6 @@ export function exportProjectCsv(project: Project, calc: CalculatedProject): voi
       [`Scenario ${key}`, 'EBITDA', calc.scenarios[key].ebitda, 'INR', ''],
       [`Scenario ${key}`, 'EBITDA margin', calc.scenarios[key].margin, '%', ''],
     ]),
-    ...project.phases.map((phase) => [
-      'Phase',
-      phase.name,
-      phase.allocation,
-      '% of budget',
-      `${phase.rooms} rooms; ${phase.date}; ${phase.description}`,
-    ]),
   ];
 
   const csv = rows

@@ -119,7 +119,7 @@ export function DashboardStep({ project, calc, onUpdateObservations }: Dashboard
           </div>
         </div>
 
-        <div className="visual">
+        <div className="visual wide">
           <h3>Scenario comparison</h3>
           <p>For each scenario, compare annual revenue with EBITDA. Values are labelled above the bars.</p>
           <BarChart
@@ -150,24 +150,6 @@ export function DashboardStep({ project, calc, onUpdateObservations }: Dashboard
             </div>
           </div>
         </div>
-
-        <div className="visual">
-          <h3>Phase investment requirement</h3>
-          <p>Each bar is the INR investment assigned to the phase named below it.</p>
-          <BarChart
-            height={220}
-            ariaLabel="Phase investment requirement chart"
-            emptyMessage="Add phases in Step 07 to compare staged investment."
-            labels={project.phases.map((phase) => phase.name.replace(/ ·.*/, ''))}
-            series={[
-              {
-                name: 'Phase investment',
-                values: project.phases.map((phase) => (calc.cost.total * phase.allocation) / 100),
-                color: '#365a48',
-              },
-            ]}
-          />
-        </div>
       </div>
 
       <Panel title="Investment indicators">
@@ -184,7 +166,7 @@ export function DashboardStep({ project, calc, onUpdateObservations }: Dashboard
 
       <Panel
         title="Assumptions & observations"
-        description="Notes entered here appear in Section 11 of the prepared report."
+        description="Notes entered here appear in Section 10 of the prepared report."
       >
         <Field label="Planner notes" htmlFor="dashboard-observations">
           <textarea

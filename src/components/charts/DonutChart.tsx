@@ -82,7 +82,7 @@ export function DonutChart({
                     onMouseLeave={interactive ? () => setHoveredIndex(null) : undefined}
                   >
                     <title>
-                      {segment.name}: {formatMoney(segment.value)} ({formatNumber(segment.percent)}%)
+                      {`${segment.name}: ${formatMoney(segment.value)} (${formatNumber(segment.percent)}%)`}
                     </title>
                   </circle>
                 )

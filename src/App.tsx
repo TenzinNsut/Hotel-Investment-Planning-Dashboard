@@ -10,8 +10,8 @@ function getInitialStep(): number {
     const raw = localStorage.getItem(STEP_STORAGE_KEY);
     if (raw === null) return 0;
     const parsed = Number(raw);
-    if (Number.isInteger(parsed) && parsed >= 0 && parsed < STEPS.length) {
-      return parsed;
+    if (Number.isInteger(parsed) && parsed >= 0) {
+      return Math.min(parsed, STEPS.length - 1);
     }
   } catch {
     // Ignore storage errors and start at step 0.
@@ -28,7 +28,6 @@ import { Toast } from './components/ui/Toast';
 import { CostStep } from './steps/CostStep';
 import { DashboardStep } from './steps/DashboardStep';
 import { DistributionStep } from './steps/DistributionStep';
-import { PhasesStep } from './steps/PhasesStep';
 import { ProfileStep } from './steps/ProfileStep';
 import { RevenueStep } from './steps/RevenueStep';
 import { ScenariosStep } from './steps/ScenariosStep';
@@ -209,15 +208,6 @@ export default function App() {
               />
             )}
             {step === 6 && (
-              <PhasesStep
-                project={planner.project}
-                calc={planner.calc}
-                onUpdatePhase={planner.updatePhase}
-                onAddPhase={planner.addPhase}
-                onDeletePhase={planner.deletePhase}
-              />
-            )}
-            {step === 7 && (
               <DashboardStep
                 project={planner.project}
                 calc={planner.calc}

@@ -111,32 +111,7 @@ export function createSampleProject(): Project {
         { id: createId('exp'), name: 'Other operational expenses', type: 'fixed', value: 240_000 },
       ],
     },
-    phases: [
-      {
-        id: createId('phase'),
-        name: 'Phase 1 · Essential opening',
-        description: 'Site infrastructure, main building, essential services and first guest rooms.',
-        allocation: 60,
-        date: '',
-        rooms: 14,
-      },
-      {
-        id: createId('phase'),
-        name: 'Phase 2 · Expanded stay',
-        description: 'Additional accommodation, restaurant and landscape development.',
-        allocation: 25,
-        date: '',
-        rooms: 7,
-      },
-      {
-        id: createId('phase'),
-        name: 'Phase 3 · Wellness',
-        description: 'Wellness and premium recreational facilities.',
-        allocation: 15,
-        date: '',
-        rooms: 3,
-      },
-    ],
+    phases: [],
     checklist: DEFAULT_CHECKLIST_NAMES.map((name) => ({
       id: createId('check'),
       name,

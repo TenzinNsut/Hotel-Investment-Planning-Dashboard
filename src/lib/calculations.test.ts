@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { STEPS } from '../data/constants';
 import { createBlankProject, createSampleProject } from '../data/defaults';
 import type { Project } from '../types/project';
 import {
@@ -259,7 +260,21 @@ describe('DdL calculation engine', () => {
     expect(restored.scenarios.expected.adr).toBe(6000);
     expect(restored.expenses.overallPct).toBe(40);
     expect(restored.observations).toBe('Verify winter heating quote.');
-    expect(restored.phases.length).toBe(3);
+    expect(restored.phases.length).toBe(0);
+  });
+
+  it('planner has 7 steps with no phased development step', () => {
+    expect(STEPS.length).toBe(7);
+    expect(STEPS.map((s) => s.id)).toEqual([
+      'profile',
+      'spaces',
+      'cost',
+      'distribution',
+      'revenue',
+      'scenarios',
+      'dashboard',
+    ]);
+    expect(STEPS[6].title).toBe('Investment summary');
   });
 
   it('blank project initializes cleanly with zero values and no NaN', () => {

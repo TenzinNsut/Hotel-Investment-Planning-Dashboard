@@ -119,7 +119,7 @@ export function BarChart({
                       opacity={hovered === null || isActive ? 1 : 0.55}
                     >
                       <title>
-                        {label} · {s.name}: {formatMoney(rawVal)}
+                        {`${label} · ${s.name}: ${formatMoney(rawVal)}`}
                       </title>
                     </rect>
                     <text

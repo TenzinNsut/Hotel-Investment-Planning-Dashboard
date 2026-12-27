@@ -177,11 +177,6 @@ export const STEPS: StepDefinition[] = [
     intro: 'Compare editable conservative, expected and optimistic operating cases.',
   },
   {
-    id: 'phases',
-    title: 'Phased development',
-    intro: 'Map investment and room openings across a staged programme.',
-  },
-  {
     id: 'dashboard',
     title: 'Investment summary',
     intro: 'Review the project economics and prepare a shareable report.',
