@@ -1,0 +1,25 @@
+/// <reference types="vitest/config" />
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+
+export default defineConfig({
+  plugins: [react()],
+  server: {
+    port: 5173,
+    strictPort: false,
+    allowedHosts: [
+      ".trycloudflare.com",
+      ".loca.lt",
+      ".ngrok-free.app",
+      "warmheartedly-nonpoetic-brylee.ngrok-free.dev",
+    ],
+  },
+  build: {
+    outDir: "dist",
+    sourcemap: true,
+  },
+  test: {
+    environment: "node",
+    include: ["src/**/*.test.ts"],
+  },
+});

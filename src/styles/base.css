@@ -1,0 +1,152 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 14px/1.45 var(--font-sans);
+  overflow-x: hidden;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: 2px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  background: transparent;
+  padding: 10px 15px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.button:hover:not(:disabled) {
+  border-color: var(--forest);
+  color: var(--forest);
+}
+
+.button.dark {
+  background: var(--forest);
+  color: #ffffff;
+  border-color: var(--forest);
+}
+
+.button.dark:hover:not(:disabled) {
+  background: var(--forest-dark);
+  border-color: var(--forest-dark);
+  color: #ffffff;
+}
+
+.button.quiet {
+  border-color: transparent;
+}
+
+.button.quiet:hover:not(:disabled) {
+  border-color: transparent;
+  background: rgba(54, 90, 72, 0.06);
+}
+
+.button.danger {
+  background: #a64d38;
+  color: #ffffff;
+  border-color: #a64d38;
+}
+
+.button.danger:hover:not(:disabled) {
+  background: #8e3e2c;
+  border-color: #8e3e2c;
+  color: #ffffff;
+}
+
+.button.danger-quiet {
+  color: #9e4b37;
+}
+
+.button.danger-quiet:hover:not(:disabled) {
+  color: #8a3c2a;
+  background: rgba(166, 77, 56, 0.08);
+}
+
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  background: none;
+  color: var(--danger-muted);
+  font-size: 18px;
+  line-height: 1;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.icon-button:hover {
+  background: rgba(183, 107, 80, 0.1);
+  color: var(--terra);
+}
+
+.add-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: none;
+  color: var(--forest);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 12px 2px 2px;
+}
+
+.add-row:hover {
+  color: var(--forest-dark);
+  text-decoration: underline;
+}
+
+.eyebrow,
+.side-heading {
+  font-size: 9px;
+  letter-spacing: 1.6px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.capitalize {
+  text-transform: capitalize;
+}

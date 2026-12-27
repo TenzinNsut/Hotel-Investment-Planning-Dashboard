@@ -1,0 +1,160 @@
+/* Tablet and smaller laptops */
+@media (max-width: 1024px) {
+  .shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .menu-button {
+    display: inline-flex;
+  }
+
+  .mobile-step-bar {
+    display: block;
+  }
+
+  .main {
+    padding: 26px 24px 32px;
+  }
+
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .visual-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .check-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .form-grid.three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .report-document {
+    margin: 16px 12px 0;
+    padding: 24px;
+  }
+
+  .report-cover {
+    min-height: 460px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  :root {
+    --topbar-height: 64px;
+  }
+
+  .topbar {
+    height: auto;
+    min-height: var(--topbar-height);
+    padding: 8px 14px;
+  }
+
+  .brand {
+    gap: 8px;
+    font-size: 9px;
+    letter-spacing: 1.2px;
+  }
+
+  .brand-logo {
+    width: 28px;
+    height: 42px;
+  }
+
+  .save-state,
+  .hide-mobile {
+    display: none;
+  }
+
+  .top-actions .button {
+    padding: 9px 11px;
+    font-size: 11px;
+  }
+
+  .main {
+    padding: 20px 14px 28px;
+  }
+
+  .workspace-head {
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+
+  .project-chip {
+    max-width: 100%;
+  }
+
+  .panel {
+    padding: 17px 14px;
+  }
+
+  .form-grid,
+  .form-grid.three {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    min-height: 44px;
+    font-size: 16px; /* Prevents iOS zoom on focus */
+  }
+
+  .summary-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .kpi {
+    padding: 14px;
+  }
+
+  .kpi strong {
+    font-size: 18px;
+  }
+
+  .legend {
+    grid-template-columns: 1fr;
+  }
+
+  .check-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .autosave-hint {
+    display: none;
+  }
+
+  .step-footer .button {
+    min-height: 42px;
+  }
+
+  .toast {
+    left: 14px;
+    right: 14px;
+    bottom: 16px;
+    text-align: center;
+  }
+
+  .report-grid,
+  .report-visual-pair {
+    grid-template-columns: 1fr;
+  }
+
+  .report-cover h1 {
+    font-size: 28px;
+  }
+}
