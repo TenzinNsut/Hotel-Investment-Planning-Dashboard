@@ -18,6 +18,7 @@ export const CHART_PALETTE = [
   '#d1b6a3',
   '#6c7767',
   '#d7c9b7',
+  '#6b5a4e',
   '#9e9b91',
 ] as const;
 

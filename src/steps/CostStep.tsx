@@ -130,6 +130,14 @@ export function CostStep({
                 />
               </Field>
 
+              <Field label="Land acquisition (₹)" htmlFor="cost-landAllowance">
+                <CurrencyInput
+                  id="cost-landAllowance"
+                  value={cost.landAllowance}
+                  onChange={(value) => onUpdateCostField('landAllowance', value)}
+                />
+              </Field>
+
               <Field label="Other development expenditure (₹)" htmlFor="cost-otherAllowance">
                 <CurrencyInput
                   id="cost-otherAllowance"
@@ -150,9 +158,10 @@ export function CostStep({
               FF&amp;E: {cost.interiorAllowance ?? 0}% × base = {formatMoney(costCalc.interior)}.
               External works: {cost.externalAllowance ?? 0}% × base ={' '}
               {formatMoney(costCalc.siteDevelopment)}. Professional fees:{' '}
-              {cost.professionalFeePct ?? 8}% × base = {formatMoney(costCalc.professional)}. Other
-              allowance: {formatMoney(cost.otherAllowance)}. These are planning allowances, not
-              measured estimates.
+              {cost.professionalFeePct ?? 8}% × base = {formatMoney(costCalc.professional)}. Land
+              acquisition: {formatMoney(costCalc.groups.land)}. Other allowance:{' '}
+              {formatMoney(cost.otherAllowance)}. These are planning allowances, not measured
+              estimates.
             </Notice>
             <p className="panel-desc">
               The itemised schedule is kept for reference but excluded while area mode is active.
@@ -267,6 +276,7 @@ export function CostStep({
       <SummaryStrip
         items={[
           { label: 'Core construction', value: formatCompact(costCalc.coreConstruction) },
+          { label: 'Land acquisition', value: formatCompact(costCalc.groups.land) },
           { label: 'External / site works', value: formatCompact(costCalc.siteDevelopment) },
           { label: 'Services / MEP', value: formatCompact(costCalc.services) },
           { label: 'Interior & FF&E', value: formatCompact(costCalc.interior) },

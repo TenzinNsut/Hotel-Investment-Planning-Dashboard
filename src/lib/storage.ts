@@ -76,6 +76,7 @@ export function validateProject(input: unknown): Project {
     serviceAllowance: rawCost.serviceAllowance ?? 0,
     interiorAllowance: rawCost.interiorAllowance ?? 0,
     externalAllowance: rawCost.externalAllowance ?? 0,
+    landAllowance: rawCost.landAllowance ?? 0,
     otherAllowance: rawCost.otherAllowance ?? 0,
     professionalFeePct: rawCost.professionalFeePct ?? 8,
     items: (Array.isArray(rawCost.items) ? rawCost.items : []).map((item) => ({

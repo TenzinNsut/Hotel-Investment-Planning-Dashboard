@@ -48,6 +48,7 @@ describe('ReportView rendering', () => {
     );
 
     expect(html).toContain('Area-based estimate');
+    expect(html).toContain('Land acquisition');
     expect(html).toContain('Overall operating expense allowance');
     expect(html).not.toContain('Phased development');
     expect(html).not.toContain('NaN');

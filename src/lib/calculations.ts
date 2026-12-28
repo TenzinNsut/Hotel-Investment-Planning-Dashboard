@@ -62,7 +62,7 @@ export function calculateCosts(project: Pick<Project, 'cost' | 'spaces'>): CostS
     groups.other = nonNegative(project.cost.otherAllowance);
     groups.contingency = 0;
     groups.preopening = 0;
-    groups.land = 0;
+    groups.land = nonNegative(project.cost.landAllowance);
   } else {
     rows.forEach((row) => {
       const groupKey = COST_CATEGORY_GROUP_MAP[row.category] ?? 'other';
@@ -195,7 +195,8 @@ export function calculateProject(project: Project): CalculatedProject {
     ['Professional fees', cost.groups.fees],
     ['Pre-opening', cost.groups.preopening],
     ['Contingency', cost.groups.contingency],
-    ['Other expenses', cost.groups.other + cost.groups.land],
+    ['Land acquisition', cost.groups.land],
+    ['Other expenses', cost.groups.other],
   ];
 
   const allocations: AllocationItem[] = rawAllocations.map(([name, value], index) => ({

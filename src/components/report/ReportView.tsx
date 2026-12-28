@@ -54,6 +54,13 @@ export function ReportView({ project, calc, onBack }: ReportViewProps) {
               '',
             ],
             [
+              'Land acquisition',
+              'User entered amount',
+              'Allowance',
+              calc.cost.groups.land,
+              '',
+            ],
+            [
               'Other development expenditure',
               'User entered amount',
               'Allowance',

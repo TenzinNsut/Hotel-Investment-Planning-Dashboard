@@ -83,6 +83,7 @@ export interface ProjectCost {
   interiorAllowance?: number;
   externalAllowance?: number;
   professionalFeePct?: number;
+  landAllowance?: number;
   otherAllowance?: number;
   items: CostItem[];
 }

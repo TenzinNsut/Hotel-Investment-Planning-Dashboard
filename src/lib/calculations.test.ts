@@ -150,6 +150,28 @@ describe('DdL calculation engine', () => {
     expect(c.total).toBe(14300);
   });
 
+  it('area estimate includes the editable land acquisition allowance', () => {
+    const p: Project = {
+      ...baseProject,
+      spaces: { totalArea: 1000, rooms: 10, areas: { rooms: 800, common: 200 } },
+      cost: {
+        mode: 'area',
+        blendedRate: 10,
+        serviceAllowance: 20,
+        interiorAllowance: 10,
+        externalAllowance: 5,
+        professionalFeePct: 8,
+        landAllowance: 5000,
+        otherAllowance: 200,
+        items: [],
+      },
+    };
+    const c = calculateCosts(p);
+    expect(c.groups.land).toBe(5000);
+    expect(c.groups.other).toBe(200);
+    expect(c.total).toBe(19500);
+  });
+
   it('overall operating expense percentage is applied to total annual revenue', () => {
     const p: Project = {
       ...baseProject,
@@ -178,11 +200,24 @@ describe('DdL calculation engine', () => {
   it('distribution shares normalize to 100% and reconcile to total project cost', () => {
     const p: Project = {
       ...baseProject,
-      distribution: [50, 25, 25, 0, 0, 0, 0, 0],
+      distribution: [50, 25, 25, 0, 0, 0, 0, 0, 0],
     };
     const d = calculateProject(p);
     expect(d.allocations.reduce((sum, item) => sum + item.percent, 0)).toBeCloseTo(100, 6);
     expect(d.allocations.reduce((sum, item) => sum + item.value, 0)).toBeCloseTo(d.cost.total, 6);
+    expect(d.allocations.some((item) => item.name === 'Land acquisition')).toBe(true);
+  });
+
+  it('allocations show Land acquisition separately from Other expenses', () => {
+    const sample = createSampleProject();
+    sample.cost.mode = 'area';
+    sample.cost.landAllowance = 20_000_000;
+    sample.cost.otherAllowance = 500_000;
+    const d = calculateProject(sample);
+    const land = d.allocations.find((item) => item.name === 'Land acquisition');
+    const other = d.allocations.find((item) => item.name === 'Other expenses');
+    expect(land?.value).toBeCloseTo(20_000_000, 4);
+    expect(other?.value).toBeCloseTo(500_000, 4);
   });
 
   it('validates legacy JSON drafts and upgrades legacy quality rates', () => {
@@ -202,7 +237,7 @@ describe('DdL calculation engine', () => {
     const sample = createSampleProject();
     const d = calculateProject(sample);
     expect(d.spaces.allocated).toBe(18500);
-    expect(d.cost.total).toBe(80_400_000);
+    expect(d.cost.total).toBe(93_400_000);
     expect(d.operating.ebitda).toBeGreaterThan(0);
     expect(d.operating.payback).not.toBeNull();
   });
@@ -229,17 +264,17 @@ describe('DdL calculation engine', () => {
     expect(formatCompact(d.scenarios.conservative.revenue)).toBe('₹2.01 Cr');
     expect(formatCompact(d.scenarios.conservative.ebitda)).toBe('₹1.11 Cr');
     expect(formatNumber(d.scenarios.conservative.margin)).toBe('55.2');
-    expect(formatNumber(d.scenarios.conservative.payback)).toBe('7.23');
+    expect(formatNumber(d.scenarios.conservative.payback)).toBe('8.4');
 
     expect(formatCompact(d.scenarios.expected.revenue)).toBe('₹3.02 Cr');
     expect(formatCompact(d.scenarios.expected.ebitda)).toBe('₹1.81 Cr');
     expect(formatNumber(d.scenarios.expected.margin)).toBe('60');
-    expect(formatNumber(d.scenarios.expected.payback)).toBe('4.43');
+    expect(formatNumber(d.scenarios.expected.payback)).toBe('5.15');
 
     expect(formatCompact(d.scenarios.optimistic.revenue)).toBe('₹3.88 Cr');
     expect(formatCompact(d.scenarios.optimistic.ebitda)).toBe('₹2.42 Cr');
     expect(formatNumber(d.scenarios.optimistic.margin)).toBe('62.4');
-    expect(formatNumber(d.scenarios.optimistic.payback)).toBe('3.32');
+    expect(formatNumber(d.scenarios.optimistic.payback)).toBe('3.86');
   });
 
   it('round-trips a saved draft through JSON validation without losing fields', () => {

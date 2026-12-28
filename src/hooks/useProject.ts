@@ -490,6 +490,7 @@ export function useProject() {
                 interiorAllowance: 0,
                 externalAllowance: 0,
                 professionalFeePct: 0,
+                landAllowance: 0,
                 otherAllowance: 0,
                 items: prev.cost.items.map((item) => ({
                   ...item,

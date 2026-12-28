@@ -86,7 +86,7 @@ export function DashboardStep({ project, calc, onUpdateObservations }: Dashboard
               { name: 'EBITDA', values: [op.ebitda], color: '#365a48' },
             ]}
           />
-          <div className="legend">
+          <div className="legend legend-inline">
             <div className="legend-row">
               <i style={{ background: '#b76b50' }} />
               <span>Revenue</span>
@@ -122,7 +122,7 @@ export function DashboardStep({ project, calc, onUpdateObservations }: Dashboard
               },
             ]}
           />
-          <div className="legend">
+          <div className="legend legend-inline">
             <div className="legend-row">
               <i style={{ background: '#b76b50' }} />
               <span>Revenue</span>

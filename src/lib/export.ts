@@ -38,6 +38,7 @@ export function exportProjectCsv(project: Project, calc: CalculatedProject): voi
           ['Cost', 'Interior & FF&E', calc.cost.groups.interior, 'INR', `${project.cost.interiorAllowance ?? 0}% of base`],
           ['Cost', 'External works', calc.cost.groups.site, 'INR', `${project.cost.externalAllowance ?? 0}% of base`],
           ['Cost', 'Professional fees', calc.cost.groups.fees, 'INR', `${project.cost.professionalFeePct ?? 0}% of base`],
+          ['Cost', 'Land acquisition', calc.cost.groups.land, 'INR', 'Allowance'],
           ['Cost', 'Other development expenditure', calc.cost.groups.other, 'INR', 'Allowance'],
         ]
       : calc.cost.rows.map((row) => [

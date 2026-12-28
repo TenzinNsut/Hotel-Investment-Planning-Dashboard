@@ -117,7 +117,7 @@ export function ScenariosStep({ project, calc, onUpdateScenario }: ScenariosStep
             },
           ]}
         />
-        <div className="legend">
+        <div className="legend legend-inline">
           <div className="legend-row">
             <i style={{ background: '#b76b50' }} />
             <span>Revenue</span>

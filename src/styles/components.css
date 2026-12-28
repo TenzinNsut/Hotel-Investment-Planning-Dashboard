@@ -395,6 +395,14 @@ table.data .amount-cell {
   margin-top: 12px;
 }
 
+.legend.legend-inline {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 14px;
+}
+
 .legend-row {
   display: flex;
   align-items: center;
